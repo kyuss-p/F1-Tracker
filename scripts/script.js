@@ -52,11 +52,10 @@ async function resultsFunc() {
         
         for (let i = 0; i < 5; i++) {
             const driverInfo = driversData.find(driver => driver.driver_number === data[i].driver_number);
-
             var teamColor = `#${driverInfo.team_colour}`;
 
             const p = document.createElement("p");
-            p.textContent = `P${data[i].position} - ${driverInfo.full_name} - ${driverInfo.team_name}`;
+            p.textContent = `P${data[i].position} | ${driverInfo.full_name} - ${driverInfo.team_name}`;
             p.style.borderLeftColor = teamColor;
             resultsSection.appendChild(p);
         }
