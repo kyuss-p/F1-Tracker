@@ -56,7 +56,7 @@ async function resultsFunc() {
             var teamColor = `#${driverInfo.team_colour}`;
 
             const p = document.createElement("p");
-            p.textContent = `P${data[i].position} - Driver: ${driverInfo.full_name} - Team: ${driverInfo.team_name}`;
+            p.textContent = `P${data[i].position} - ${driverInfo.full_name} - ${driverInfo.team_name}`;
             p.style.borderLeftColor = teamColor;
             resultsSection.appendChild(p);
         }
