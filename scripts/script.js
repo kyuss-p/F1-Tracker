@@ -15,6 +15,7 @@ async function countdownFunc() {
         console.log(nextRace);
 
         const raceDate = new Date(nextRace.date_start);
+        nextRaceHead.textContent = `Next Race - ${nextRace.location}`;
         setInterval(() => {
             const now = new Date();
 
@@ -23,9 +24,7 @@ async function countdownFunc() {
             var hours = Math.floor(diff % (1000 * 60 * 60 * 24) / (1000 * 60 * 60));
             var minutes = Math.floor(diff % (1000 * 60 *60) / (1000 * 60));
             var seconds = Math.floor(diff % (1000 * 60) / 1000);
-            console.log(days, hours, minutes, seconds);
 
-            nextRaceHead.textContent = `Next Race - ${nextRace.location}`;
             countdownTimer.textContent = `${days}:${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         }, 1000);
     } 
@@ -39,10 +38,19 @@ async function resultsFunc() {
         const response = await fetch("https://api.openf1.org/v1/session_result?session_key=latest");
         const data = await response.json();
         console.log(data);
+
+        const driversResponse = await fetch("https://api.openf1.org/v1/drivers?session_key=latest");
+        const driversData = await driversResponse.json();
+        console.log(driversData);
         
         for (let i = 0; i < 5; i++) {
+            const driverInfo = driversData.find(driver => driver.driver_number === data[i].driver_number);
+
+            var teamColor = `#${driverInfo.team_colour}`;
+
             const p = document.createElement("p");
-            p.textContent = `Position: ${data[i].position} - Driver: ${data[i].driver_number}`;
+            p.textContent = `P${data[i].position} - Driver: ${driverInfo.full_name} - Team: ${driverInfo.team_name}`;
+            p.style.borderLeftColor = teamColor;
             resultsSection.appendChild(p);
         }
     } 
