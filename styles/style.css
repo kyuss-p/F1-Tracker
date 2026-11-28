@@ -91,7 +91,7 @@ footer {
     cursor: pointer;
 }
 
-#raceSelect:hover, #raceSelect:focus {
+#raceSelect:hover  {
     border-color: #e10600;
     outline: none;
 }
@@ -150,4 +150,33 @@ footer {
     border-radius: 0 6px 6px 0;
     padding: 12px 15px;
     margin-bottom: 10px;
+}
+
+#scheduleList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.race-card {
+    background-color: #1f1f2b;
+    padding: 20px;
+    border: 1px solid #2b2b3b;
+    border-radius: 10px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.race-card h2 {
+    margin-bottom: 8px;
+}
+
+.race-card p {
+    font-size: 0.85rem;
+    color: #b0b0b0;
 }
