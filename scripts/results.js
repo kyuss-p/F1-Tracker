@@ -5,10 +5,9 @@ const resultsHead = document.getElementById("resultsHead");
 const resultsList = document.getElementById("resultsList");
 
 async function raceSelectFunc() {
-    try{
+    try {
         const response = await fetch("https://api.openf1.org/v1/sessions?year=2026&session_name=Race");
         const data = await response.json();
-        console.log(data);
 
         const pastRaces = data.filter(race => new Date(race.date_start) < new Date());
         for (let i = 0; i < pastRaces.length; i++) {
@@ -32,11 +31,9 @@ async function loadRaceResults(sessionKey) {
 
         const response = await fetch(`https://api.openf1.org/v1/session_result?session_key=${sessionKey}`);
         const data = await response.json();
-        console.log(data);
 
         const driversResponse = await fetch(`https://api.openf1.org/v1/drivers?session_key=${sessionKey}`);
         const driversData = await driversResponse.json();
-        console.log(driversData);
 
         for (let i = 0; i < data.length; i++) {
             const driverInfo = driversData.find(driver => driver.driver_number === data[i].driver_number);

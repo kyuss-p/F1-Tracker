@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/style.css">
+    <title>F1 Tracker - Standings</title>
+</head>
+<body>
+    <header>
+        <h1><a href="../index.html">F1 Tracker</a></h1>
+        <nav>
+            <ul>
+                <li><a href="results.html">Results</a></li>
+                <li><a href="standings.html">Standings</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="standingsTabs">
+            <button class="active" id="driversBtn">Drivers</button>
+            <button id="constructorsBtn">Constructors</button>
+        </section>
+        <section id="driversStandings">
+            <h1 id="driversStandingsHead">Drivers Standings</h1>
+            <div id="driversStandingsList"></div>
+        </section>
+        <section class="hidden" id="constructorsStandings">
+            <h1 id="constructorsStandingsHead">Constructors Standings</h1>
+            <div id="constructorsStandingsList"></div>
+        </section>
+    </main>
+    <footer>
+        <p>Copyright © 2026 Kyuss Poelmans • Data via OpenF1 API</p>
+    </footer>
+    <script src="../scripts/standings.js"></script>
+</body>
+</html>

@@ -11,7 +11,6 @@ async function countdownFunc() {
         const response = await fetch("https://api.openf1.org/v1/sessions?year=2026&session_name=Race");
         const data = await response.json();
         allRaces = data;
-        console.log(data);
 
         var currentDate = new Date();
         const nextRace = data.find(race => new Date(race.date_start) > currentDate);
@@ -41,11 +40,9 @@ async function resultsFunc() {
     try {
         const response = await fetch("https://api.openf1.org/v1/session_result?session_key=latest");
         const data = await response.json();
-        console.log(data);
 
         const driversResponse = await fetch("https://api.openf1.org/v1/drivers?session_key=latest");
         const driversData = await driversResponse.json();
-        console.log(driversData);
 
         const lastRace = allRaces.find(race => race.session_key === data[0].session_key);
         resultsHead.textContent = `Top 5 Results from ${lastRace.country_name} - ${lastRace.location}`;
