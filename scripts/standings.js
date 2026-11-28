@@ -59,21 +59,50 @@ async function loadStandings() {
         for(let i = 0; i < driversStandingsData.length; i++) {
             const driverInfo = driversData.find(driver => driver.driver_number === driversStandingsData[i].driver_number);
 
-            const p = document.createElement("p");
-            p.style.borderLeftColor = `#${driverInfo?.team_colour}`;
-            p.textContent = `P${driversStandingsData[i].position_current} | ${driverInfo?.full_name} - ${driverInfo?.team_name} | ${driversStandingsData[i].points_current} PTS`;
+            const div = document.createElement("div");
+            div.classList.add("list-row");
+            div.style.borderLeftColor = `#${driverInfo?.team_colour}`;
             
-            driversStandingsList.appendChild(p);
+            const position = document.createElement("span");
+            position.textContent = `P${driversStandingsData[i].position_current}`;
+
+            const driver = document.createElement("span");
+            driver.textContent = `${driverInfo?.full_name}`;
+
+            const team = document.createElement("span");
+            team.textContent = `${driverInfo?.team_name}`;
+
+            const points = document.createElement("span")
+            points.textContent = `${driversStandingsData[i].points_current} PTS`
+
+            div.appendChild(position);
+            div.appendChild(driver);
+            div.appendChild(team);
+            div.appendChild(points);
+            driversStandingsList.appendChild(div);
         }
 
         for(let i = 0; i < constructorsStandingsData.length; i++) {
             const teamInfo = driversData.find(driver => driver.team_name === constructorsStandingsData[i].team_name);
 
-            const p = document.createElement("p");
-            p.style.borderLeftColor = `#${teamInfo?.team_colour}`;
-            p.textContent = `P${constructorsStandingsData[i].position_current} | ${constructorsStandingsData[i].team_name} | ${constructorsStandingsData[i].points_current} PTS`;
+            const div = document.createElement("div");
+            div.classList.add("list-row");
+            div.classList.add("constructor-row");
+            div.style.borderLeftColor = `#${teamInfo?.team_colour}`;
             
-            constructorsStandingsList.appendChild(p);
+            const position = document.createElement("span");
+            position.textContent = `P${constructorsStandingsData[i].position_current}`;
+
+            const team = document.createElement("span");
+            team.textContent = `${constructorsStandingsData[i].team_name}`;
+
+            const points = document.createElement("span")
+            points.textContent = `${constructorsStandingsData[i].points_current} PTS`
+
+            div.appendChild(position);
+            div.appendChild(team);
+            div.appendChild(points);
+            constructorsStandingsList.appendChild(div);
         }
     }
     catch (error) {

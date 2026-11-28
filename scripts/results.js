@@ -9,7 +9,8 @@ async function raceSelectFunc() {
         const response = await fetch("https://api.openf1.org/v1/sessions?year=2026&session_name=Race");
         const data = await response.json();
 
-        const pastRaces = data.filter(race => new Date(race.date_start) < new Date());
+        const allPastRaces = data.filter(race => new Date(race.date_start) < new Date());
+        const pastRaces = allPastRaces.filter(meeting => meeting.is_cancelled == false);
         for (let i = 0; i < pastRaces.length; i++) {
             const option = document.createElement("option");
             option.value = pastRaces[i].session_key;
@@ -39,7 +40,9 @@ async function loadRaceResults(sessionKey) {
             const driverInfo = driversData.find(driver => driver.driver_number === data[i].driver_number);
             var teamColor = `#${driverInfo.team_colour}`;
 
-            const p = document.createElement("p");
+            const div = document.createElement("div");
+            div.classList.add("list-row");
+            div.style.borderLeftColor = teamColor;
 
             let positionText = " ";
             if (data[i].dnf === true) {
@@ -71,9 +74,23 @@ async function loadRaceResults(sessionKey) {
                 }
             }
 
-            p.textContent = `${positionText} | ${driverInfo.full_name} - ${driverInfo.team_name} | ${extraInfo}`;
-            p.style.borderLeftColor = teamColor;
-            resultsList.appendChild(p);
+            const position = document.createElement("span");
+            position.textContent = positionText;
+
+            const driver = document.createElement("span");
+            driver.textContent = driverInfo?.full_name;
+
+            const team = document.createElement("span");
+            team.textContent = driverInfo?.team_name;
+
+            const info = document.createElement("span");
+            info.textContent = extraInfo;
+
+            div.appendChild(position);
+            div.appendChild(driver);
+            div.appendChild(team);
+            div.appendChild(info);
+            resultsList.appendChild(div);
         }
     }
     catch (error) {
