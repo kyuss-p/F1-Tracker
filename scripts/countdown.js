@@ -3,8 +3,6 @@ let allRaces = [];
 const countdownSection = document.getElementById("countdown");
 const nextRaceHead = document.getElementById("nextRaceHead");
 const countdownTimer = document.getElementById("countdownTimer");
-const resultsSection = document.getElementById("results");
-const resultsHead = document.getElementById("resultsHead");
 
 async function countdownFunc() {
     try {
@@ -14,7 +12,6 @@ async function countdownFunc() {
 
         var currentDate = new Date();
         const nextRace = data.find(race => new Date(race.date_start) > currentDate);
-        console.log(nextRace);
 
         const raceDate = new Date(nextRace.date_start);
         nextRaceHead.textContent = `Next Race - ${nextRace.country_name} - ${nextRace.location}`;
@@ -29,33 +26,6 @@ async function countdownFunc() {
 
             countdownTimer.textContent = `${days}:${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         }, 1000); 
-        resultsFunc();
-    } 
-    catch (error) {
-        console.error(error);
-    }
-}
-
-async function resultsFunc() {
-    try {
-        const response = await fetch("https://api.openf1.org/v1/session_result?session_key=latest");
-        const data = await response.json();
-
-        const driversResponse = await fetch("https://api.openf1.org/v1/drivers?session_key=latest");
-        const driversData = await driversResponse.json();
-
-        const lastRace = allRaces.find(race => race.session_key === data[0].session_key);
-        resultsHead.textContent = `Top 5 Results from ${lastRace.country_name} - ${lastRace.location}`;
-        
-        for (let i = 0; i < 5; i++) {
-            const driverInfo = driversData.find(driver => driver.driver_number === data[i].driver_number);
-            var teamColor = `#${driverInfo.team_colour}`;
-
-            const p = document.createElement("p");
-            p.textContent = `P${data[i].position} | ${driverInfo.full_name} - ${driverInfo.team_name}`;
-            p.style.borderLeftColor = teamColor;
-            resultsSection.appendChild(p);
-        }
     } 
     catch (error) {
         console.error(error);
