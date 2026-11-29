@@ -1,6 +1,4 @@
-console.log("Succesvolle start");
 const raceSelect = document.getElementById("raceSelect");
-const fullResults = document.getElementById("fullResults");
 const resultsHead = document.getElementById("resultsHead");
 const resultsList = document.getElementById("resultsList");
 
@@ -10,7 +8,13 @@ async function raceSelectFunc() {
         const data = await response.json();
 
         const allPastRaces = data.filter(race => new Date(race.date_start) < new Date());
-        const pastRaces = allPastRaces.filter(meeting => meeting.is_cancelled == false);
+        const pastRaces = allPastRaces.filter(meeting => meeting.is_cancelled === false);
+
+        if (pastRaces.length === 0) {
+            resultsHead.textContent = "No races completed yet";
+            return;
+        }
+
         for (let i = 0; i < pastRaces.length; i++) {
             const option = document.createElement("option");
             option.value = pastRaces[i].session_key;
@@ -38,7 +42,7 @@ async function loadRaceResults(sessionKey) {
 
         for (let i = 0; i < data.length; i++) {
             const driverInfo = driversData.find(driver => driver.driver_number === data[i].driver_number);
-            var teamColor = `#${driverInfo.team_colour}`;
+            const teamColor = `#${driverInfo?.team_colour}`;
 
             const div = document.createElement("div");
             div.classList.add("list-row");
@@ -94,7 +98,7 @@ async function loadRaceResults(sessionKey) {
         }
     }
     catch (error) {
-        console.log(error);
+        console.error(error);
     }
 }
 

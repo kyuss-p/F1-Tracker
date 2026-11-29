@@ -1,4 +1,3 @@
-console.log("Succesvolle start");
 const driversBtn = document.getElementById("driversBtn");
 const constructorsBtn = document.getElementById("constructorsBtn");
 const driversStandings = document.getElementById("driversStandings");
@@ -37,10 +36,23 @@ async function loadStandings() {
         const data = await response.json();
         await delay(750);
 
-        const pastRaces = data.filter(race => new Date(race.date_start) < new Date());
+        const allPastRaces = data.filter(race => new Date(race.date_start) < new Date());
+        const pastRaces = allPastRaces.filter(meeting => meeting.is_cancelled === false);
+
+        if (pastRaces.length === 0) {
+            const pDrivers = document.createElement("p");
+            pDrivers.textContent = "No Drivers Standings available yet";
+
+            const pConstructors = document.createElement("p");
+            pConstructors.textContent = "No Constructors Standings available yet";
+
+            driversStandingsList.appendChild(pDrivers);
+            constructorsStandingsList.appendChild(pConstructors);
+            return;
+        }
+
         const latestSessionKey = pastRaces[pastRaces.length - 1].session_key;
 
-        
         const [driversStandingsResponse, constructorsStandingsResponse, driversResponse] = await Promise.all([
             fetch(`https://api.openf1.org/v1/championship_drivers?session_key=${latestSessionKey}`),
             fetch(`https://api.openf1.org/v1/championship_teams?session_key=${latestSessionKey}`),

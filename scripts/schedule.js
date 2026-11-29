@@ -1,4 +1,3 @@
-console.log("Succesvolle start");
 const scheduleList = document.getElementById("scheduleList");
 
 async function loadSchedule() {
@@ -7,7 +6,7 @@ async function loadSchedule() {
         const data = await response.json();
 
         const allRaces = data.filter(meeting => !meeting.meeting_name.includes("Testing"));
-        const races = allRaces.filter(meeting => meeting.is_cancelled == false);
+        const races = allRaces.filter(meeting => meeting.is_cancelled === false);
         races.sort((a, b) => new Date(a.date_start) - new Date(b.date_start));
 
         for(let i = 0; i < races.length; i++) {

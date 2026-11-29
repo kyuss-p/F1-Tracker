@@ -1,19 +1,24 @@
-console.log("Succesvolle start");
 const previewNews = document.getElementById("previewNews");
 const allNews = document.getElementById("allNews");
 
 async function loadNews() {
-    const newsFeed = encodeURIComponent("https://www.autosport.com/rss/f1/news/");
-    
-    const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${newsFeed}`);
-    const data = await response.json();
+    try {
+        const newsFeed = encodeURIComponent("https://www.autosport.com/rss/f1/news/");
+        
+        const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${newsFeed}`);
+        const data = await response.json();
 
-    if (previewNews) {
-        const previewNewsData = data.items.slice(0, 3);
-        renderNews(previewNewsData, previewNews);
+        if (previewNews) {
+            const previewNewsData = data.items.slice(0, 3);
+            renderNews(previewNewsData, previewNews);
+        }
+        else if (allNews) {
+            renderNews(data.items, allNews);
+        }
     }
-    else if (allNews) {
-        renderNews(data.items, allNews);
+    
+    catch (error) {
+        console.error(error);
     }
 }
 
@@ -42,6 +47,7 @@ function renderNews(articles, container) {
         const link = document.createElement("a");
         link.href = articles[i].link;
         link.target = "_blank";
+        link.rel = "noopener noreferrer";
         link.textContent = "Read full article →";
 
         div.appendChild(date);
