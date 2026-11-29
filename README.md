@@ -2,7 +2,7 @@
 
 A responsive Formula 1 web dashboard built with **HTML5**, **CSS3**, and **Vanilla JavaScript**. The application tracks the 2026 Formula 1 season in real time using live telemetry/session data from the **OpenF1 API** and live motorsport journalism via an **RSS-to-JSON** pipeline.
 
-🔗 **Live Demo:** [View on GitHub Pages]([https://jouw-gebruikersnaam.github.io/f1-tracker/](https://kyuss-p.github.io/F1-Tracker/))
+🔗 **Live Demo:** [View on GitHub Pages]((https://kyuss-p.github.io/F1-Tracker/))
 
 ---
 
